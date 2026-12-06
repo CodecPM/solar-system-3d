@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solaris 3D — Interactive Solar System</title>
+    <script type="module" crossorigin src="/solar-system-3d/assets/index-B5M8r-WK.js"></script>
+    <link rel="stylesheet" crossorigin href="/solar-system-3d/assets/index-MdBPjHqD.css">
+  </head>
+  <body>
+    <canvas id="solar-canvas"></canvas>
+
+    <div id="labels-layer" class="labels-layer" aria-hidden="true"></div>
+
+    <header class="hud-top">
+      <div class="brand-cluster">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title">SOLARIS 3D</h1>
+          <p class="brand-sub">
+            <span id="sim-clock">0.00</span> Earth Years &middot;
+            <span id="sim-status">Live Orbit</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button id="btn-play-pause" class="hud-btn primary" title="Play / Pause (Space)">
+          Pause
+        </button>
+
+        <label class="speed-control" title="Simulation Speed">
+          <span class="speed-label">Speed</span>
+          <input
+            id="speed-slider"
+            type="range"
+            min="-4"
+            max="8"
+            step="0.1"
+            value="1"
+          />
+          <span id="speed-value" class="speed-value">1.0x</span>
+        </label>
+
+        <div class="divider"></div>
+
+        <button id="btn-orbits" class="hud-btn active" title="Toggle Orbits (O)">Orbits</button>
+        <button id="btn-labels" class="hud-btn active" title="Toggle Labels (L)">Labels</button>
+        <button id="btn-belts" class="hud-btn active" title="Toggle Asteroid & Kuiper Belts (B)">Belts</button>
+        <button id="btn-bloom" class="hud-btn active" title="Toggle Solar Bloom">Bloom</button>
+        <button id="btn-hud" class="hud-btn" title="Hide UI for Pure View (H)">Hide UI</button>
+        <button id="btn-reset" class="hud-btn" title="System Overview (R)">Overview</button>
+      </div>
+    </header>
+
+    <aside id="inspector" class="inspector hidden is-collapsed" aria-live="polite">
+      <div class="inspector-header">
+        <div class="insp-title-wrap">
+          <div class="insp-title-row">
+            <span id="insp-dot" class="insp-dot"></span>
+            <h2 id="insp-name" class="insp-name">Earth</h2>
+            <span id="insp-category" class="insp-category">Inner Planet</span>
+          </div>
+          <p id="insp-subtitle" class="insp-subtitle">Terrestrial Ocean World</p>
+        </div>
+        <div class="insp-actions">
+          <button id="btn-toggle-insp" class="hud-btn insp-toggle-btn" title="Expand or collapse planet details">
+            Details
+          </button>
+          <button id="btn-close-insp" class="icon-close" title="Return to Overview">&times;</button>
+        </div>
+      </div>
+
+      <div id="insp-body" class="insp-body">
+        <p id="insp-desc" class="insp-desc"></p>
+
+        <div class="insp-grid">
+          <div class="stat-cell">
+            <span class="stat-label">Distance</span>
+            <span id="stat-distance" class="stat-value">1.00 AU</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Orbital Period</span>
+            <span id="stat-period" class="stat-value">365.25 days</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Day Length</span>
+            <span id="stat-day" class="stat-value">23h 56m</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Mean Radius</span>
+            <span id="stat-radius" class="stat-value">6,371 km</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Temperature</span>
+            <span id="stat-temp" class="stat-value">15°C</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Moons</span>
+            <span id="stat-moons" class="stat-value">1</span>
+          </div>
+        </div>
+
+        <div class="insp-footer">
+          <span class="tracking-dot"></span>
+          <span>Tracking orbit &mdash; drag to rotate, scroll to zoom</span>
+        </div>
+      </div>
+    </aside>
+
+    <nav id="planet-dock" class="planet-dock" aria-label="Celestial Bodies"></nav>
+
+    <div class="hint-pill">
+      Drag to orbit &middot; Scroll to zoom &middot; Click any world to track &middot; Space to pause
+    </div>
+
+  </body>
+</html>
